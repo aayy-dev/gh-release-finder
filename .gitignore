@@ -1,0 +1,38 @@
+# macOS
+.DS_Store
+
+# Xcode per-user state, local signing settings and build output
+xcuserdata/
+DerivedData/
+*.xcuserstate
+build/
+Local.xcconfig
+
+# Exported app builds and store packages
+/macOS-Release_*/
+/dist/
+*.xcarchive
+*.zip
+*.dmg
+*.pkg
+
+# Signing material and secrets (Chrome's "Pack Extension" writes a private key)
+*.pem
+*.crx
+*.p12
+*.cer
+*.mobileprovision
+*.provisionprofile
+.env
+.env.*
+
+# Local reference copies of third-party docs
+/chrome-web-store-api.md
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Node (puppeteer etc. for local checks)
+node_modules/
