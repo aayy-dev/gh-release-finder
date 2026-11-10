@@ -1,0 +1,504 @@
+{
+  "releases": [
+    {
+      "id": 3,
+      "name": "v2.1.0-beta",
+      "tag": "v2.1.0-beta",
+      "url": "https://example/3",
+      "prerelease": true,
+      "draft": false,
+      "published": "2025-06-10T12:00:00Z",
+      "assets": [
+        {
+          "name": "App-2.1.0-beta.ipa",
+          "size": 83886080,
+          "downloads": 40,
+          "url": "u"
+        },
+        {
+          "name": "App-2.1.0-beta-debug.apk",
+          "size": 125829120,
+          "downloads": 5,
+          "url": "u"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Version 2.0",
+      "tag": "v2.0.0",
+      "url": "https://example/2",
+      "prerelease": false,
+      "draft": false,
+      "published": "2025-03-01T08:00:00Z",
+      "assets": [
+        {
+          "name": "App-2.0.0.ipa",
+          "size": 78643200,
+          "downloads": 900,
+          "url": "u"
+        },
+        {
+          "name": "App-2.0.0.apk",
+          "size": 62914560,
+          "downloads": 1200,
+          "url": "u"
+        },
+        {
+          "name": "App-2.0.0.tar.gz",
+          "size": 1048576,
+          "downloads": 3,
+          "url": "u"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "v1.9.0",
+      "tag": "v1.9.0",
+      "url": "https://example/1",
+      "prerelease": false,
+      "draft": false,
+      "published": "2024-11-20T08:00:00Z",
+      "assets": [
+        {
+          "name": "App-1.9.0.ipa",
+          "size": 41943040,
+          "downloads": 300,
+          "url": "u"
+        },
+        {
+          "name": "App 1.9.0 universal.dmg",
+          "size": 209715200,
+          "downloads": 80,
+          "url": "u"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Nightly",
+      "tag": "nightly-2025-07-01",
+      "url": "https://example/4",
+      "prerelease": false,
+      "draft": true,
+      "published": null,
+      "assets": [
+        {
+          "name": "App-nightly.ipa",
+          "size": 90000000,
+          "downloads": 0,
+          "url": "u"
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "query": "",
+      "expect": [
+        "App-nightly.ipa",
+        "App-2.1.0-beta.ipa",
+        "App-2.1.0-beta-debug.apk",
+        "App-2.0.0.ipa",
+        "App-2.0.0.apk",
+        "App-2.0.0.tar.gz",
+        "App-1.9.0.ipa",
+        "App 1.9.0 universal.dmg"
+      ]
+    },
+    {
+      "query": ".ipa",
+      "expect": [
+        "App-nightly.ipa",
+        "App-2.1.0-beta.ipa",
+        "App-2.0.0.ipa",
+        "App-1.9.0.ipa"
+      ]
+    },
+    {
+      "query": "IPA draft:only",
+      "expect": [
+        "App-nightly.ipa"
+      ]
+    },
+    {
+      "query": ".ipa,.apk -debug",
+      "expect": [
+        "App-nightly.ipa",
+        "App-2.1.0-beta.ipa",
+        "App-2.0.0.ipa",
+        "App-2.0.0.apk",
+        "App-1.9.0.ipa"
+      ]
+    },
+    {
+      "query": "app 2.0",
+      "expect": [
+        "App-2.0.0.ipa",
+        "App-2.0.0.apk",
+        "App-2.0.0.tar.gz"
+      ]
+    },
+    {
+      "query": "\"1.9.0 universal\"",
+      "expect": [
+        "App 1.9.0 universal.dmg"
+      ]
+    },
+    {
+      "query": "ext:tar.gz",
+      "expect": [
+        "App-2.0.0.tar.gz"
+      ]
+    },
+    {
+      "query": "ext:.IPA,dmg -ext:ipa",
+      "expect": [
+        "App 1.9.0 universal.dmg"
+      ]
+    },
+    {
+      "query": "/^app-\\d+\\.\\d+\\.\\d+\\.(ipa|apk)$/i",
+      "expect": [
+        "App-2.0.0.ipa",
+        "App-2.0.0.apk",
+        "App-1.9.0.ipa"
+      ]
+    },
+    {
+      "query": "/^App 1/",
+      "expect": [
+        "App 1.9.0 universal.dmg"
+      ]
+    },
+    {
+      "query": "tag:v2.* ext:ipa",
+      "expect": [
+        "App-2.1.0-beta.ipa",
+        "App-2.0.0.ipa"
+      ]
+    },
+    {
+      "query": "tag:1.9",
+      "expect": [
+        "App-1.9.0.ipa",
+        "App 1.9.0 universal.dmg"
+      ]
+    },
+    {
+      "query": "-tag:*beta* ext:ipa",
+      "expect": [
+        "App-nightly.ipa",
+        "App-2.0.0.ipa",
+        "App-1.9.0.ipa"
+      ]
+    },
+    {
+      "query": "size:>80MB",
+      "expect": [
+        "App-nightly.ipa",
+        "App-2.1.0-beta.ipa",
+        "App-2.1.0-beta-debug.apk",
+        "App 1.9.0 universal.dmg"
+      ]
+    },
+    {
+      "query": "size:50..80",
+      "expect": [
+        "App-2.1.0-beta.ipa",
+        "App-2.0.0.ipa",
+        "App-2.0.0.apk"
+      ]
+    },
+    {
+      "query": "size:<1MB",
+      "expect": [
+        "App-2.0.0.tar.gz"
+      ]
+    },
+    {
+      "query": "size:<0.5GB ext:dmg",
+      "expect": [
+        "App 1.9.0 universal.dmg"
+      ]
+    },
+    {
+      "query": "after:2025-01-01 before:2025-06 ext:ipa",
+      "expect": [
+        "App-2.0.0.ipa"
+      ]
+    },
+    {
+      "query": "after:2025 prerelease:exclude",
+      "expect": [
+        "App-2.0.0.ipa",
+        "App-2.0.0.apk",
+        "App-2.0.0.tar.gz"
+      ]
+    },
+    {
+      "query": "prerelease:only",
+      "expect": [
+        "App-2.1.0-beta.ipa",
+        "App-2.1.0-beta-debug.apk"
+      ]
+    },
+    {
+      "query": "prerelease:no draft:no ext:ipa",
+      "expect": [
+        "App-2.0.0.ipa",
+        "App-1.9.0.ipa"
+      ]
+    },
+    {
+      "query": "latest:1 ext:ipa",
+      "expect": [
+        "App-nightly.ipa"
+      ]
+    },
+    {
+      "query": "latest:2 ext:ipa draft:exclude prerelease:exclude",
+      "expect": [
+        "App-2.0.0.ipa",
+        "App-1.9.0.ipa"
+      ]
+    },
+    {
+      "query": "latest:1 ext:dmg",
+      "expect": [
+        "App 1.9.0 universal.dmg"
+      ]
+    },
+    {
+      "query": "sort:largest ext:ipa,apk draft:exclude",
+      "expect": [
+        "App-2.1.0-beta-debug.apk",
+        "App-2.1.0-beta.ipa",
+        "App-2.0.0.ipa",
+        "App-2.0.0.apk",
+        "App-1.9.0.ipa"
+      ]
+    },
+    {
+      "query": "sort:smallest ext:ipa draft:exclude",
+      "expect": [
+        "App-1.9.0.ipa",
+        "App-2.0.0.ipa",
+        "App-2.1.0-beta.ipa"
+      ]
+    },
+    {
+      "query": "sort:downloads ext:apk",
+      "expect": [
+        "App-2.0.0.apk",
+        "App-2.1.0-beta-debug.apk"
+      ]
+    },
+    {
+      "query": "sort:oldest ext:ipa draft:exclude",
+      "expect": [
+        "App-1.9.0.ipa",
+        "App-2.0.0.ipa",
+        "App-2.1.0-beta.ipa"
+      ]
+    },
+    {
+      "query": "sort:name ext:ipa draft:exclude",
+      "expect": [
+        "App-1.9.0.ipa",
+        "App-2.0.0.ipa",
+        "App-2.1.0-beta.ipa"
+      ]
+    },
+    {
+      "query": "c:drive",
+      "expect": []
+    },
+    {
+      "query": "size:huge ext:ipa draft:exclude",
+      "expect": [
+        "App-2.1.0-beta.ipa",
+        "App-2.0.0.ipa",
+        "App-1.9.0.ipa"
+      ],
+      "errors": 1
+    },
+    {
+      "query": "/[unclosed/ ext:dmg",
+      "expect": [
+        "App 1.9.0 universal.dmg"
+      ],
+      "errors": 1
+    },
+    {
+      "query": "latest:0 sort:random prerelease:maybe after:soon",
+      "expect": null,
+      "errors": 4
+    },
+    {
+      "query": "size:>50 MB ext:ipa draft:exclude",
+      "expect": [
+        "App-2.1.0-beta.ipa",
+        "App-2.0.0.ipa"
+      ]
+    },
+    {
+      "query": "size:..1MB",
+      "expect": [
+        "App-2.0.0.tar.gz"
+      ]
+    },
+    {
+      "query": "size:50MB..",
+      "expect": [
+        "App-nightly.ipa",
+        "App-2.1.0-beta.ipa",
+        "App-2.1.0-beta-debug.apk",
+        "App-2.0.0.ipa",
+        "App-2.0.0.apk",
+        "App 1.9.0 universal.dmg"
+      ]
+    },
+    {
+      "query": "size:.. ext:dmg",
+      "expect": [
+        "App 1.9.0 universal.dmg"
+      ],
+      "errors": 1
+    },
+    {
+      "query": "size:> ext:dmg",
+      "expect": [
+        "App 1.9.0 universal.dmg"
+      ],
+      "errors": 1
+    },
+    {
+      "query": "-size:>50MB ext:dmg",
+      "expect": [
+        "App 1.9.0 universal.dmg"
+      ],
+      "errors": 1
+    },
+    {
+      "query": "-latest:2 -sort:name ext:dmg",
+      "expect": [
+        "App 1.9.0 universal.dmg"
+      ],
+      "errors": 2
+    },
+    {
+      "query": "after:2025-02-30 ext:dmg",
+      "expect": [
+        "App 1.9.0 universal.dmg"
+      ],
+      "errors": 1
+    },
+    {
+      "query": "before:0999 ext:dmg",
+      "expect": [
+        "App 1.9.0 universal.dmg"
+      ],
+      "errors": 1
+    },
+    {
+      "query": "after:2025-13 ext:dmg",
+      "expect": [
+        "App 1.9.0 universal.dmg"
+      ],
+      "errors": 1
+    },
+    {
+      "query": "latest:0x10 ext:dmg",
+      "expect": [
+        "App 1.9.0 universal.dmg"
+      ],
+      "errors": 1
+    },
+    {
+      "query": "latest:3.0 ext:dmg",
+      "expect": [
+        "App 1.9.0 universal.dmg"
+      ],
+      "errors": 1
+    },
+    {
+      "query": "latest:99999 ext:dmg",
+      "expect": [
+        "App 1.9.0 universal.dmg"
+      ],
+      "errors": 1
+    },
+    {
+      "query": "prerelease:constructor draft:__proto__ ext:dmg",
+      "expect": [
+        "App 1.9.0 universal.dmg"
+      ],
+      "errors": 2
+    },
+    {
+      "query": "tags:v2 ext:dmg",
+      "expect": [],
+      "errors": 1
+    },
+    {
+      "query": "/apk/x",
+      "expect": null,
+      "errors": 1
+    },
+    {
+      "query": "/apk/ii",
+      "expect": null,
+      "errors": 1
+    },
+    {
+      "query": "/APK$/I",
+      "expect": null,
+      "errors": 1
+    },
+    {
+      "query": "/apk$/ims",
+      "expect": [
+        "App-2.1.0-beta-debug.apk",
+        "App-2.0.0.apk"
+      ]
+    },
+    {
+      "query": "TAG:V2.* EXT:IPA",
+      "expect": [
+        "App-2.1.0-beta.ipa",
+        "App-2.0.0.ipa"
+      ]
+    },
+    {
+      "query": "tag:V?.0.0",
+      "expect": [
+        "App-2.0.0.ipa",
+        "App-2.0.0.apk",
+        "App-2.0.0.tar.gz"
+      ]
+    }
+  ],
+  "roundtrip": [
+    ".ipa,.apk -debug,sha256 ext:ipa -ext:zip tag:v2.* -tag:*beta* size:10MB..1GB after:2025-01-01 before:2025-07 prerelease:exclude draft:only latest:3 sort:largest",
+    "\"two words\" /^app v\\d/i",
+    "size:>50MB",
+    "size:<2GB",
+    "-tag:\"two words\" after:2025",
+    "size:>1.5GB"
+  ],
+  "repos": {
+    "octocat/Hello-World": "octocat/Hello-World",
+    " https://github.com/cli/cli/releases/tag/v2.0.0 ": "cli/cli",
+    "github.com/owner/my.repo.git": "owner/my.repo",
+    "git@github.com:owner/repo.git": "owner/repo",
+    "ssh://git@github.com/owner/repo.git": "owner/repo",
+    "https://www.github.com/a/b?tab=readme": "a/b",
+    "owner/..": null,
+    "owner/.": null,
+    "not a repo": null,
+    "owner": null,
+    "-bad/name": null
+  }
+}

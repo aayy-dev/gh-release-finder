@@ -1,0 +1,14 @@
+{
+  "name": "gh-release-finder",
+  "private": true,
+  "description": "Development tooling for Release Finder for GitHub",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "test": "make test",
+    "e2e": "node tests/e2e.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^25.16.0"
+  }
+}
