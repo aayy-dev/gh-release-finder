@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Release Finder for GitHub</title>
+    <link rel="icon" href="images/icon-32.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<main class="app-layout">
+    <div class="sidebar-panel">
+        <h1>Release Finder for GitHub</h1>
+
+        <form id="searchForm" autocomplete="off">
+            <div class="form-group">
+                <label for="repo">Repository (owner/repo or GitHub URL):</label>
+                <input type="text" id="repo" list="recentRepos" placeholder="owner/repo, e.g., cli/cli" spellcheck="false">
+                <datalist id="recentRepos"></datalist>
+            </div>
+
+            <div class="button-row">
+                <button type="submit" id="loadBtn">Scan All Releases</button>
+                <button type="button" id="refreshBtn" class="secondary" title="Download the releases again, ignoring the cache">Refresh</button>
+                <button type="button" id="stopBtn" class="secondary" hidden>Stop</button>
+            </div>
+
+            <div class="form-group query-group">
+                <label for="query">Filter (updates as you type):</label>
+                <input type="text" id="query" placeholder="e.g., .ipa -debug size:>50MB" spellcheck="false" aria-describedby="queryErrors">
+                <div id="queryErrors" class="field-note error" aria-live="polite"></div>
+            </div>
+
+            <details class="panel" id="syntaxHelp">
+                <summary>Filter syntax</summary>
+                <table class="syntax-table">
+                    <tr><td><code>ipa</code> <code>"two words"</code></td><td>filename contains (all terms must match)</td></tr>
+                    <tr><td><code>.ipa,.apk</code></td><td>filename contains any of these</td></tr>
+                    <tr><td><code>-debug</code></td><td>filename does not contain</td></tr>
+                    <tr><td><code>/^app-v\d+/i</code></td><td>filename matches regex</td></tr>
+                    <tr><td><code>ext:ipa,apk</code> <code>-ext:zip</code></td><td>file extension</td></tr>
+                    <tr><td><code>tag:v2.*</code> <code>-tag:*beta*</code></td><td>release tag (wildcards match the whole tag, otherwise contains)</td></tr>
+                    <tr><td><code>size:&gt;50MB</code> <code>size:&lt;1GB</code> <code>size:10MB..1GB</code></td><td>at least / at most / between, inclusive (plain numbers are MB)</td></tr>
+                    <tr><td><code>after:2025-01-01</code> <code>before:2025-07</code></td><td>published on or after / before a date (UTC; YYYY, YYYY-MM or YYYY-MM-DD)</td></tr>
+                    <tr><td><code>prerelease:exclude</code> <code>draft:only</code></td><td>include, exclude or only</td></tr>
+                    <tr><td><code>latest:3</code></td><td>only the newest 3 releases with a match</td></tr>
+                    <tr><td><code>sort:largest</code></td><td>newest, oldest, largest, smallest, downloads, name</td></tr>
+                </table>
+                <div class="field-note">Try:
+                    <button type="button" class="link-btn example" data-query="ext:ipa latest:1">newest .ipa</button> ·
+                    <button type="button" class="link-btn example" data-query="ext:apk -debug prerelease:exclude sort:downloads">popular stable .apk</button> ·
+                    <button type="button" class="link-btn example" data-query="size:>100MB sort:largest">largest files</button>
+                </div>
+            </details>
+
+            <details class="panel" id="advanced">
+                <summary>Advanced filters</summary>
+
+                <fieldset class="form-group chip-group">
+                    <legend class="label">File types:</legend>
+                    <div id="extChips" class="chips"></div>
+                </fieldset>
+                <div class="form-group">
+                    <label for="fContains">Filename contains (space = all, comma = any):</label>
+                    <input type="text" id="fContains" placeholder="e.g., universal arm64,x64" spellcheck="false">
+                </div>
+                <div class="form-group">
+                    <label for="fExclude">Filename excludes (comma separated):</label>
+                    <input type="text" id="fExclude" placeholder="e.g., debug, sha256" spellcheck="false">
+                </div>
+                <div class="form-group">
+                    <label for="fRegex">Filename regex:</label>
+                    <input type="text" id="fRegex" placeholder="e.g., ^app-v\d+\.\d+ (case-insensitive)" spellcheck="false">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fTags">Tag matches:</label>
+                        <input type="text" id="fTags" placeholder="e.g., v2.*" spellcheck="false">
+                    </div>
+                    <div class="form-group">
+                        <label for="fExcludeTags">Tag excludes:</label>
+                        <input type="text" id="fExcludeTags" placeholder="e.g., *nightly*" spellcheck="false">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fMinSize">Min size:</label>
+                        <input type="text" id="fMinSize" placeholder="e.g., 50MB" spellcheck="false">
+                    </div>
+                    <div class="form-group">
+                        <label for="fMaxSize">Max size:</label>
+                        <input type="text" id="fMaxSize" placeholder="e.g., 1GB" spellcheck="false">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fAfter">Published on/after:</label>
+                        <input type="text" id="fAfter" placeholder="YYYY-MM-DD" spellcheck="false" inputmode="numeric">
+                    </div>
+                    <div class="form-group">
+                        <label for="fBefore">Published before:</label>
+                        <input type="text" id="fBefore" placeholder="YYYY-MM-DD" spellcheck="false" inputmode="numeric">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fPrerelease">Pre-releases:</label>
+                        <select id="fPrerelease">
+                            <option value="include">Include</option>
+                            <option value="exclude">Exclude</option>
+                            <option value="only">Only</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="fDraft">Drafts:</label>
+                        <select id="fDraft">
+                            <option value="include">Include</option>
+                            <option value="exclude">Exclude</option>
+                            <option value="only">Only</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fLatest">Newest N releases:</label>
+                        <input type="number" id="fLatest" min="1" max="10000" step="1" placeholder="All">
+                    </div>
+                    <div class="form-group">
+                        <label for="fSort">Sort by:</label>
+                        <select id="fSort">
+                            <option value="newest">Newest</option>
+                            <option value="oldest">Oldest</option>
+                            <option value="largest">Largest</option>
+                            <option value="smallest">Smallest</option>
+                            <option value="downloads">Most downloaded</option>
+                            <option value="name">Name</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="button" id="clearFilters" class="secondary small">Clear filters</button>
+            </details>
+        </form>
+
+        <div id="status" role="status"></div>
+
+        <details class="panel settings" id="settings">
+            <summary>Settings</summary>
+            <div class="form-group">
+                <label for="token">GitHub access token (optional):</label>
+                <input type="password" id="token" placeholder="github_pat_…" spellcheck="false" autocomplete="off" aria-describedby="tokenHelp tokenStatus">
+                <div id="tokenStatus" class="field-note"></div>
+                <label class="checkbox"><input type="checkbox" id="rememberToken"> Remember on this device</label>
+                <div id="tokenHelp" class="field-note">
+                    Raises GitHub's limit from 60 to 5,000 requests/hour and lets you search private
+                    repositories. It is sent only to api.github.com. Unless you choose to remember it,
+                    it's forgotten when you quit the browser. A remembered token is encrypted with a key
+                    kept in this browser, which keeps it out of plain view but not from software that
+                    can read your browser's files.
+                    <a href="https://github.com/settings/personal-access-tokens/new?name=Release+Finder+for+GitHub&amp;description=Read+releases&amp;expires_in=90&amp;contents=read" target="_blank" rel="noopener noreferrer">Create a read-only token on GitHub</a>.
+                </div>
+            </div>
+            <div class="button-row">
+                <button type="button" id="saveToken" class="small">Save token</button>
+                <button type="button" id="clearToken" class="secondary small">Remove token</button>
+            </div>
+            <div class="button-row">
+                <button type="button" id="clearCache" class="secondary small">Clear cached releases</button>
+                <button type="button" id="clearHistory" class="secondary small">Clear search history</button>
+            </div>
+            <div class="button-row">
+                <button type="button" id="deleteAll" class="secondary small">Delete all data</button>
+            </div>
+            <div id="settingsNote" class="field-note" aria-live="polite"></div>
+        </details>
+
+        <nav class="footer-links" aria-label="About">
+            <a href="https://aayy-dev.github.io/gh-release-finder/support/" target="_blank" rel="noopener noreferrer">Help</a> ·
+            <a href="https://aayy-dev.github.io/gh-release-finder/privacy/" target="_blank" rel="noopener noreferrer">Privacy policy</a> ·
+            <a href="https://github.com/aayy-dev/gh-release-finder" target="_blank" rel="noopener noreferrer">Source code</a>
+        </nav>
+    </div>
+
+    <div class="results-panel">
+        <div class="results-header">
+            <div>
+                <h2 class="results-title">Results Workspace</h2>
+                <div id="resultsMeta" class="results-meta"></div>
+            </div>
+            <div class="view-toggle" role="group" aria-label="Result layout">
+                <button type="button" data-view="list" class="toggle" aria-pressed="true">List</button>
+                <button type="button" data-view="grouped" class="toggle" aria-pressed="false">By release</button>
+            </div>
+        </div>
+
+        <div id="placeholder" class="placeholder-text">Enter a repository and filter keywords to discover build assets.</div>
+
+        <div class="results-list-wrapper" id="resultsContainer" hidden>
+            <div id="resultsList"></div>
+        </div>
+    </div>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
