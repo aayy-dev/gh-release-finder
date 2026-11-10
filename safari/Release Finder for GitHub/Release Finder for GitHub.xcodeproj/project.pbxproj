@@ -1,0 +1,619 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 110;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		45CE59B330A2BFD80096E9FD /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45CE59B230A2BFD80096E9FD /* AppDelegate.swift */; };
+		45CE59B730A2BFD80096E9FD /* Main.html in Resources */ = {isa = PBXBuildFile; fileRef = 45CE59B530A2BFD80096E9FD /* Main.html */; };
+		45CE59B930A2BFD80096E9FD /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 45CE59B830A2BFD80096E9FD /* Icon.png */; };
+		45CE59BB30A2BFD80096E9FD /* Style.css in Resources */ = {isa = PBXBuildFile; fileRef = 45CE59BA30A2BFD80096E9FD /* Style.css */; };
+		45CE59BD30A2BFD80096E9FD /* Script.js in Resources */ = {isa = PBXBuildFile; fileRef = 45CE59BC30A2BFD80096E9FD /* Script.js */; };
+		45CE59BF30A2BFD80096E9FD /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45CE59BE30A2BFD80096E9FD /* ViewController.swift */; };
+		45CE59C230A2BFD80096E9FD /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 45CE59C030A2BFD80096E9FD /* Main.storyboard */; };
+		45CE59C430A2BFD90096E9FD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 45CE59C330A2BFD90096E9FD /* Assets.xcassets */; };
+		45CE59CB30A2BFD90096E9FD /* Release Finder for GitHub Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 45CE59CA30A2BFD90096E9FD /* Release Finder for GitHub Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		45CE59D030A2BFD90096E9FD /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45CE59CF30A2BFD90096E9FD /* SafariWebExtensionHandler.swift */; };
+		45CE59E730A2BFD90096E9FD /* index.html in Resources */ = {isa = PBXBuildFile; fileRef = 45CE59DC30A2BFD90096E9FD /* index.html */; };
+		45CE59E830A2BFD90096E9FD /* styles.css in Resources */ = {isa = PBXBuildFile; fileRef = 45CE59DD30A2BFD90096E9FD /* styles.css */; };
+		45CE59E930A2BFD90096E9FD /* background.js in Resources */ = {isa = PBXBuildFile; fileRef = 45CE59DE30A2BFD90096E9FD /* background.js */; };
+		45CE59EA30A2BFD90096E9FD /* images in Resources */ = {isa = PBXBuildFile; fileRef = 45CE59DF30A2BFD90096E9FD /* images */; };
+		45CE59EB30A2BFD90096E9FD /* db.js in Resources */ = {isa = PBXBuildFile; fileRef = 45CE59E030A2BFD90096E9FD /* db.js */; };
+		45CE59EC30A2BFD90096E9FD /* token.js in Resources */ = {isa = PBXBuildFile; fileRef = 45CE59E130A2BFD90096E9FD /* token.js */; };
+		45CE59ED30A2BFD90096E9FD /* github.js in Resources */ = {isa = PBXBuildFile; fileRef = 45CE59E230A2BFD90096E9FD /* github.js */; };
+		45CE59EE30A2BFD90096E9FD /* filters.js in Resources */ = {isa = PBXBuildFile; fileRef = 45CE59E330A2BFD90096E9FD /* filters.js */; };
+		45CE59EF30A2BFD90096E9FD /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 45CE59E430A2BFD90096E9FD /* manifest.json */; };
+		45CE59F030A2BFD90096E9FD /* app.js in Resources */ = {isa = PBXBuildFile; fileRef = 45CE59E530A2BFD90096E9FD /* app.js */; };
+		45CE59F130A2BFD90096E9FD /* storage.js in Resources */ = {isa = PBXBuildFile; fileRef = 45CE59E630A2BFD90096E9FD /* storage.js */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		45CE59CC30A2BFD90096E9FD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 45CE59A730A2BFD80096E9FD /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 45CE59C930A2BFD90096E9FD;
+			remoteInfo = "Release Finder for GitHub Extension";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		45CE59D730A2BFD90096E9FD /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = "";
+			dstSubfolder = PlugIns;
+			files = (
+				45CE59CB30A2BFD90096E9FD /* Release Finder for GitHub Extension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		C0F1600000000000000000A1 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
+		45CE59AF30A2BFD80096E9FD /* Release Finder for GitHub.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Release Finder for GitHub.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		45CE59B230A2BFD80096E9FD /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		45CE59B630A2BFD80096E9FD /* Base */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = Base; path = Base.lproj/Main.html; sourceTree = "<group>"; };
+		45CE59B830A2BFD80096E9FD /* Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Icon.png; sourceTree = "<group>"; };
+		45CE59BA30A2BFD80096E9FD /* Style.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = Style.css; sourceTree = "<group>"; };
+		45CE59BC30A2BFD80096E9FD /* Script.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = Script.js; sourceTree = "<group>"; };
+		45CE59BE30A2BFD80096E9FD /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
+		45CE59C130A2BFD80096E9FD /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		45CE59C330A2BFD90096E9FD /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		45CE59C530A2BFD90096E9FD /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		45CE59CA30A2BFD90096E9FD /* Release Finder for GitHub Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Release Finder for GitHub Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		45CE59CF30A2BFD90096E9FD /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
+		45CE59D130A2BFD90096E9FD /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		45CE59DC30A2BFD90096E9FD /* index.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = index.html; path = ../../../extension/index.html; sourceTree = "<group>"; };
+		45CE59DD30A2BFD90096E9FD /* styles.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; name = styles.css; path = ../../../extension/styles.css; sourceTree = "<group>"; };
+		45CE59DE30A2BFD90096E9FD /* background.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = background.js; path = ../../../extension/background.js; sourceTree = "<group>"; };
+		45CE59DF30A2BFD90096E9FD /* images */ = {isa = PBXFileReference; lastKnownFileType = folder; name = images; path = ../../../extension/images; sourceTree = "<group>"; };
+		45CE59E030A2BFD90096E9FD /* db.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = db.js; path = ../../../extension/db.js; sourceTree = "<group>"; };
+		45CE59E130A2BFD90096E9FD /* token.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = token.js; path = ../../../extension/token.js; sourceTree = "<group>"; };
+		45CE59E230A2BFD90096E9FD /* github.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = github.js; path = ../../../extension/github.js; sourceTree = "<group>"; };
+		45CE59E330A2BFD90096E9FD /* filters.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = filters.js; path = ../../../extension/filters.js; sourceTree = "<group>"; };
+		45CE59E430A2BFD90096E9FD /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = manifest.json; path = ../../../extension/manifest.json; sourceTree = "<group>"; };
+		45CE59E530A2BFD90096E9FD /* app.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = app.js; path = ../../../extension/app.js; sourceTree = "<group>"; };
+		45CE59E630A2BFD90096E9FD /* storage.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = storage.js; path = ../../../extension/storage.js; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		45CE59AC30A2BFD80096E9FD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+		45CE59C730A2BFD90096E9FD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		45CE59A630A2BFD80096E9FD = {
+			isa = PBXGroup;
+			children = (
+				C0F1600000000000000000A1 /* Config.xcconfig */,
+				45CE59B130A2BFD80096E9FD /* Release Finder for GitHub */,
+				45CE59CE30A2BFD90096E9FD /* Release Finder for GitHub Extension */,
+				45CE59B030A2BFD80096E9FD /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		45CE59B030A2BFD80096E9FD /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				45CE59AF30A2BFD80096E9FD /* Release Finder for GitHub.app */,
+				45CE59CA30A2BFD90096E9FD /* Release Finder for GitHub Extension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		45CE59B130A2BFD80096E9FD /* Release Finder for GitHub */ = {
+			isa = PBXGroup;
+			children = (
+				45CE59B230A2BFD80096E9FD /* AppDelegate.swift */,
+				45CE59BE30A2BFD80096E9FD /* ViewController.swift */,
+				45CE59C030A2BFD80096E9FD /* Main.storyboard */,
+				45CE59C330A2BFD90096E9FD /* Assets.xcassets */,
+				45CE59C530A2BFD90096E9FD /* Info.plist */,
+				45CE59B430A2BFD80096E9FD /* Resources */,
+			);
+			path = "Release Finder for GitHub";
+			sourceTree = "<group>";
+		};
+		45CE59B430A2BFD80096E9FD /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				45CE59B530A2BFD80096E9FD /* Main.html */,
+				45CE59B830A2BFD80096E9FD /* Icon.png */,
+				45CE59BA30A2BFD80096E9FD /* Style.css */,
+				45CE59BC30A2BFD80096E9FD /* Script.js */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		45CE59CE30A2BFD90096E9FD /* Release Finder for GitHub Extension */ = {
+			isa = PBXGroup;
+			children = (
+				45CE59DB30A2BFD90096E9FD /* Resources */,
+				45CE59CF30A2BFD90096E9FD /* SafariWebExtensionHandler.swift */,
+				45CE59D130A2BFD90096E9FD /* Info.plist */,
+			);
+			path = "Release Finder for GitHub Extension";
+			sourceTree = "<group>";
+		};
+		45CE59DB30A2BFD90096E9FD /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				45CE59DC30A2BFD90096E9FD /* index.html */,
+				45CE59DD30A2BFD90096E9FD /* styles.css */,
+				45CE59DE30A2BFD90096E9FD /* background.js */,
+				45CE59DF30A2BFD90096E9FD /* images */,
+				45CE59E030A2BFD90096E9FD /* db.js */,
+				45CE59E130A2BFD90096E9FD /* token.js */,
+				45CE59E230A2BFD90096E9FD /* github.js */,
+				45CE59E330A2BFD90096E9FD /* filters.js */,
+				45CE59E430A2BFD90096E9FD /* manifest.json */,
+				45CE59E530A2BFD90096E9FD /* app.js */,
+				45CE59E630A2BFD90096E9FD /* storage.js */,
+			);
+			name = Resources;
+			path = "Release Finder for GitHub Extension";
+			sourceTree = SOURCE_ROOT;
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		45CE59AE30A2BFD80096E9FD /* Release Finder for GitHub */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 45CE59D830A2BFD90096E9FD /* Build configuration list for PBXNativeTarget "Release Finder for GitHub" */;
+			buildPhases = (
+				45CE59AB30A2BFD80096E9FD /* Sources */,
+				45CE59AC30A2BFD80096E9FD /* Frameworks */,
+				45CE59AD30A2BFD80096E9FD /* Resources */,
+				45CE59D730A2BFD90096E9FD /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				45CE59CD30A2BFD90096E9FD /* PBXTargetDependency */,
+			);
+			name = "Release Finder for GitHub";
+			productName = "Release Finder for GitHub";
+			productReference = 45CE59AF30A2BFD80096E9FD /* Release Finder for GitHub.app */;
+			productType = "com.apple.product-type.application";
+		};
+		45CE59C930A2BFD90096E9FD /* Release Finder for GitHub Extension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 45CE59D430A2BFD90096E9FD /* Build configuration list for PBXNativeTarget "Release Finder for GitHub Extension" */;
+			buildPhases = (
+				45CE59C630A2BFD90096E9FD /* Sources */,
+				45CE59C730A2BFD90096E9FD /* Frameworks */,
+				45CE59C830A2BFD90096E9FD /* Resources */,
+			);
+			buildRules = (
+			);
+			name = "Release Finder for GitHub Extension";
+			productName = "Release Finder for GitHub Extension";
+			productReference = 45CE59CA30A2BFD90096E9FD /* Release Finder for GitHub Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		45CE59A730A2BFD80096E9FD /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					45CE59AE30A2BFD80096E9FD = {
+						CreatedOnToolsVersion = 27.0;
+					};
+					45CE59C930A2BFD90096E9FD = {
+						CreatedOnToolsVersion = 27.0;
+					};
+				};
+			};
+			buildConfigurationList = 45CE59AA30A2BFD80096E9FD /* Build configuration list for PBXProject "Release Finder for GitHub" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 45CE59A630A2BFD80096E9FD;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 45CE59B030A2BFD80096E9FD /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				45CE59AE30A2BFD80096E9FD /* Release Finder for GitHub */,
+				45CE59C930A2BFD90096E9FD /* Release Finder for GitHub Extension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		45CE59AD30A2BFD80096E9FD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+				45CE59B930A2BFD80096E9FD /* Icon.png in Resources */,
+				45CE59C230A2BFD80096E9FD /* Main.storyboard in Resources */,
+				45CE59BD30A2BFD80096E9FD /* Script.js in Resources */,
+				45CE59B730A2BFD80096E9FD /* Main.html in Resources */,
+				45CE59C430A2BFD90096E9FD /* Assets.xcassets in Resources */,
+				45CE59BB30A2BFD80096E9FD /* Style.css in Resources */,
+			);
+		};
+		45CE59C830A2BFD90096E9FD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+				45CE59F030A2BFD90096E9FD /* app.js in Resources */,
+				45CE59EB30A2BFD90096E9FD /* db.js in Resources */,
+				45CE59EA30A2BFD90096E9FD /* images in Resources */,
+				45CE59EC30A2BFD90096E9FD /* token.js in Resources */,
+				45CE59E730A2BFD90096E9FD /* index.html in Resources */,
+				45CE59EF30A2BFD90096E9FD /* manifest.json in Resources */,
+				45CE59E930A2BFD90096E9FD /* background.js in Resources */,
+				45CE59F130A2BFD90096E9FD /* storage.js in Resources */,
+				45CE59ED30A2BFD90096E9FD /* github.js in Resources */,
+				45CE59EE30A2BFD90096E9FD /* filters.js in Resources */,
+				45CE59E830A2BFD90096E9FD /* styles.css in Resources */,
+			);
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		45CE59AB30A2BFD80096E9FD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+				45CE59BF30A2BFD80096E9FD /* ViewController.swift in Sources */,
+				45CE59B330A2BFD80096E9FD /* AppDelegate.swift in Sources */,
+			);
+		};
+		45CE59C630A2BFD90096E9FD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+				45CE59D030A2BFD90096E9FD /* SafariWebExtensionHandler.swift in Sources */,
+			);
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		45CE59CD30A2BFD90096E9FD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 45CE59C930A2BFD90096E9FD /* Release Finder for GitHub Extension */;
+			targetProxy = 45CE59CC30A2BFD90096E9FD /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		45CE59B530A2BFD80096E9FD /* Main.html */ = {
+			isa = PBXVariantGroup;
+			children = (
+				45CE59B630A2BFD80096E9FD /* Base */,
+			);
+			name = Main.html;
+			sourceTree = "<group>";
+		};
+		45CE59C030A2BFD80096E9FD /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				45CE59C130A2BFD80096E9FD /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		45CE59D230A2BFD90096E9FD /* Debug configuration for PBXProject "Release Finder for GitHub" */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C0F1600000000000000000A1 /* Config.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 12.3;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		45CE59D330A2BFD90096E9FD /* Release configuration for PBXProject "Release Finder for GitHub" */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C0F1600000000000000000A1 /* Config.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 12.3;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		45CE59D530A2BFD90096E9FD /* Debug configuration for PBXNativeTarget "Release Finder for GitHub Extension" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Release Finder for GitHub Extension/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Release Finder for GitHub Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 aay. Licensed under the GNU GPL v3.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 12.3;
+				MARKETING_VERSION = 1.0.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.aayy.ReleaseFinder.Extension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		45CE59D630A2BFD90096E9FD /* Release configuration for PBXNativeTarget "Release Finder for GitHub Extension" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Release Finder for GitHub Extension/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Release Finder for GitHub Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 aay. Licensed under the GNU GPL v3.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 12.3;
+				MARKETING_VERSION = 1.0.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.aayy.ReleaseFinder.Extension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		45CE59D930A2BFD90096E9FD /* Debug configuration for PBXNativeTarget "Release Finder for GitHub" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Release Finder for GitHub/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Release Finder for GitHub";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 aay. Licensed under the GNU GPL v3.";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				INFOPLIST_KEY_NSViewGestureRecognizerIsExclusive = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.aayy.ReleaseFinder;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		45CE59DA30A2BFD90096E9FD /* Release configuration for PBXNativeTarget "Release Finder for GitHub" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Release Finder for GitHub/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Release Finder for GitHub";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 aay. Licensed under the GNU GPL v3.";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				INFOPLIST_KEY_NSViewGestureRecognizerIsExclusive = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.aayy.ReleaseFinder;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		45CE59AA30A2BFD80096E9FD /* Build configuration list for PBXProject "Release Finder for GitHub" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				45CE59D230A2BFD90096E9FD /* Debug configuration for PBXProject "Release Finder for GitHub" */,
+				45CE59D330A2BFD90096E9FD /* Release configuration for PBXProject "Release Finder for GitHub" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		45CE59D430A2BFD90096E9FD /* Build configuration list for PBXNativeTarget "Release Finder for GitHub Extension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				45CE59D530A2BFD90096E9FD /* Debug configuration for PBXNativeTarget "Release Finder for GitHub Extension" */,
+				45CE59D630A2BFD90096E9FD /* Release configuration for PBXNativeTarget "Release Finder for GitHub Extension" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		45CE59D830A2BFD90096E9FD /* Build configuration list for PBXNativeTarget "Release Finder for GitHub" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				45CE59D930A2BFD90096E9FD /* Debug configuration for PBXNativeTarget "Release Finder for GitHub" */,
+				45CE59DA30A2BFD90096E9FD /* Release configuration for PBXNativeTarget "Release Finder for GitHub" */,
+			);
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 45CE59A730A2BFD80096E9FD /* Project object */;
+	validationLevel = 1;
+}

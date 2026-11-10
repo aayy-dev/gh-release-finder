@@ -1,0 +1,11 @@
+// Shared settings for both targets.
+//
+// Signing: put your Apple Developer team ID in Local.xcconfig next to this
+// file (it is gitignored), so it never ends up in the repository:
+//
+//     DEVELOPMENT_TEAM = ABCDE12345
+//
+// Set the team there rather than in Xcode's Signing & Capabilities tab, which
+// would write it into project.pbxproj.
+
+#include? "Local.xcconfig"
